@@ -1,4 +1,4 @@
-# Monsalve Validation – README
+# Tools for a validation of numerical result using a benchmark
 
 This directory contains the tools needed to run a series of **Monsalve shallow‑water** simulations using TCLB solver, generate forcing, execute the solver and post‑process the results.
 
