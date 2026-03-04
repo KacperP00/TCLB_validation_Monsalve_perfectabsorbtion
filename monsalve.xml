@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<CLBConfig version="2.0" output="output/" permissive="true">
+    <Geometry nx="4003" ny="250">
+        <MRT>
+            <Box/>
+        </MRT>
+        
+        <WPressure name="Inlet">
+            <Box dx="1" nx="1"/>
+        </WPressure>
+
+        <!--Sciany kanału-->
+        <Wall>
+            <Box dy="0" ny="1"/>
+            <Box dy="249" ny="1"/>
+        </Wall>
+
+        <!--Koniec kanału-->
+        <Wall>
+            <Box dx="3999"/>
+        </Wall>
+
+        <!--Tworzenie rezonatora-->
+        <Wall>
+            <Box dx="3919" nx="40" dy="29"/>
+        </Wall>
+
+    </Geometry>
+
+    <Model>
+        <Param name="Gravity" value="0.0002"/>
+        <Param name="nu" value="0.001"/>
+        
+        <Param name="EnergySink" value="0.0"/>
+        
+        <Param name="Height" value="100.0"/>
+        <Param name="InletVelocity" value="0"/>
+
+        <Control Iterations="290000">
+            <CSV file="kp/shallow_water/validation/monsalve/monsalve_wave.csv" Time="iter">
+                <Param name="Height" value="cos+100.0" zone="Inlet"/>
+            </CSV>
+        </Control>
+    </Model>
+
+    <VTK Iterations="250" what="Rho"/>
+
+
+    <Solve Iterations="290000"/>
+    
+</CLBConfig>
